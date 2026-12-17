@@ -115,6 +115,12 @@
   line-height: 1.75;
 }
 
+.projects-actions {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+}
+
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;
