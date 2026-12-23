@@ -1,14 +1,10 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router';
 import { getAllProjects } from './data/projects';
 import './MyProjects.css';
 
 function MyProjects() {
-  const [projects, setProjects] = useState([]);
-
-  useEffect(() => {
-    setProjects(getAllProjects());
-  }, []);
+  const [projects] = useState(getAllProjects);
 
   return (
     <section id="projects" className="section section-alt">
