@@ -1,0 +1,10 @@
+{
+  "name": "react-profile-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix My-React-Portfolio run dev",
+    "build": "npm --prefix My-React-Portfolio run build",
+    "lint": "npm --prefix My-React-Portfolio run lint",
+    "preview": "npm --prefix My-React-Portfolio run preview"
+  }
+}
