@@ -1,0 +1,17 @@
+.project-modal.skill-modal {
+  width: min(100%, 560px);
+}
+
+.form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.form-field #editProjectImageFile {
+  margin-top: 12px;
+}
+
+.project-modal .image-preview img {
+  height: 180px;
+}

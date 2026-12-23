@@ -45,7 +45,12 @@
   },
 ];
 
+export function normalizeProjectName(name) {
+  return String(name ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
 const STORAGE_KEY = 'portfolio_custom_projects';
+const MIGRATED_KEY = 'portfolio_custom_projects_migrated';
 
 export function getCustomProjects() {
   try {
@@ -58,11 +63,21 @@ export function getCustomProjects() {
   }
 }
 
-export function saveCustomProject(project) {
-  const current = getCustomProjects();
-  const next = [...current, project];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  return next;
+export function needsProjectMigration() {
+  try {
+    return !localStorage.getItem(MIGRATED_KEY);
+  } catch {
+    return false;
+  }
+}
+
+export function clearCustomProjects() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.setItem(MIGRATED_KEY, '1');
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export function getAllProjects() {

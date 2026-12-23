@@ -1,6 +1,5 @@
 ﻿import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { saveCustomProject } from '../data/projects';
 import './AddProject.css';
 
 function AddProject() {
@@ -36,7 +35,7 @@ function AddProject() {
     reader.readAsDataURL(file);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -49,23 +48,30 @@ function AddProject() {
     }
 
     setSaving(true);
-    const project = {
-      id: Date.now(),
-      name: trimmedName,
-      description: trimmedDesc,
-      images: [imageData],
-      tags: ['Custom'],
-    };
-
     try {
-      saveCustomProject(project);
+      const res = await fetch('/api/projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          description: trimmedDesc,
+          images: [imageData],
+          tags: ['Custom'],
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error || 'Could not save the project. Please try again.');
+        setSaving(false);
+        return;
+      }
       navigate('/');
       setTimeout(() => {
         const el = document.getElementById('projects');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }, 100);
     } catch {
-      setError('Could not save the project. The image may be too large.');
+      setError('Could not save the project. Make sure the server is running and try again.');
       setSaving(false);
     }
   };
